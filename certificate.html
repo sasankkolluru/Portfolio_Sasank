@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates - Sasank Kolluru</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a23, #1b263b);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        .backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .subtle-glow {
+            position: absolute;
+            background: radial-gradient(circle, rgba(0, 123, 255, 0.2) 10%, transparent 70%);
+            border-radius: 50%;
+            animation: subtlePulse 5s infinite ease-in-out;
+        }
+        @keyframes subtlePulse {
+            0%, 100% { opacity: 0.3; transform: scale(0.5); }
+            50% { opacity: 0.6; transform: scale(1); }
+        }
+        .emoji-float {
+            position: absolute;
+            font-size: 2rem;
+            animation: emojiAscend 8s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+            color: rgba(0, 123, 255, 0.7);
+        }
+        @keyframes emojiAscend {
+            0% { transform: translateY(100vh); opacity: 0.5; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+        .navbar {
+            background: rgba(10, 10, 35, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: #007bff !important;
+            transition: color 0.3s ease;
+        }
+        .navbar-brand:hover {
+            color: #0056b3 !important;
+        }
+        .nav-link {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: #e0e0e0 !important;
+            margin: 0 20px;
+            position: relative;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #007bff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::before {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #007bff !important;
+        }
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+        .section-title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: #e0e0e0;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            text-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .cert-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            padding: 0 20px;
+        }
+        .cert-item {
+            position: relative;
+            width: 300px;
+            height: 380px;
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            perspective: 1000px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        .cert-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 123, 255, 0.4);
+        }
+        .cert-item img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+            transition: filter 0.4s;
+        }
+        .cert-item:hover img {
+            filter: brightness(1.1);
+        }
+        .cert-title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: #e0e0e0;
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 15px;
+            background: rgba(10, 10, 35, 0.9);
+            border-radius: 0 0 15px 15px;
+            transition: background 0.4s, color 0.4s;
+        }
+        .cert-item:hover .cert-title {
+            background: #007bff;
+            color: #ffffff;
+        }
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid #007bff;
+            border-radius: 15px;
+            color: #333;
+            animation: modalFade 0.5s ease-out;
+        }
+        @keyframes modalFade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-header {
+            border-bottom: 2px solid #007bff;
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .modal-title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: #007bff;
+            font-size: 1.8rem;
+        }
+        .modal-body img {
+            max-height: 500px;
+            width: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        .modal-body img:hover {
+            transform: scale(1.05);
+        }
+        .modal-body p {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .btn-close {
+            background: #e9ecef;
+            border-radius: 50%;
+            padding: 8px;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .btn-close:hover {
+            transform: rotate(90deg);
+            background: #007bff;
+        }
+        .btn-primary {
+            background: #007bff;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            background: #0056b3;
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+            transform: translateY(-4px);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        footer {
+            background: rgba(10, 10, 35, 0.95);
+            padding: 25px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -4px 12px rgba(0, 123, 255, 0.3);
+        }
+        footer p {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: #e0e0e0;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Backdrop -->
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SASANK KOLLURU</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Certificates Section -->
+    <section id="certifications" class="section">
+        <div class="container position-relative">
+            <h2 class="section-title" data-aos="fade-up">Certificates</h2>
+            <div class="cert-container">
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="0" data-bs-toggle="modal" data-bs-target="#certModal1">
+                    <img src="py for ds.jpg" class="d-block img-fluid" alt="IBM Certified – Python for Data Science">
+                    <div class="cert-title">IBM Certified – Python for Data Science</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="100" data-bs-toggle="modal" data-bs-target="#certModal2">
+                    <img src="coursera ibm.png" class="d-block img-fluid" alt="IBM via Coursera – Python for Data Science, AI, and Development">
+                    <div class="cert-title">IBM via Coursera – Python for Data Science, AI, and Development</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="200" data-bs-toggle="modal" data-bs-target="#certModal3">
+                    <img src="cisco html.jpg" class="d-block img-fluid" alt="CISCO Certified – HTML Development">
+                    <div class="cert-title">CISCO Certified – HTML Development</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="300" data-bs-toggle="modal" data-bs-target="#certModal4">
+                    <img src="infy html.jpg" class="d-block img-fluid" alt="Infosys Certified – HTML Fundamentals">
+                    <div class="cert-title">Infosys Certified – HTML Fundamentals</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="400" data-bs-toggle="modal" data-bs-target="#certModal5">
+                    <img src="postman.jpg" class="d-block img-fluid" alt="Postman Student Expert – API Fundamentals">
+                    <div class="cert-title">Postman Student Expert – API Fundamentals</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="500" data-bs-toggle="modal" data-bs-target="#certModal6">
+                    <img src="js coursera.jpg" class="d-block img-fluid" alt="Coursera – Introduction to JavaScript">
+                    <div class="cert-title">Coursera – Introduction to JavaScript</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="600" data-bs-toggle="modal" data-bs-target="#certModal7">
+                    <img src="vignan vac.png" class="d-block img-fluid" alt="VFSTR – Full Stack Development using React">
+                    <div class="cert-title">VFSTR – Full Stack Development using React</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="700" data-bs-toggle="modal" data-bs-target="#certModal8">
+                    <img src="google coursera.jpg" class="d-block img-fluid" alt="Google via Coursera – Crash Course on Python">
+                    <div class="cert-title">Google via Coursera – Crash Course on Python</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="800" data-bs-toggle="modal" data-bs-target="#certModal9">
+                    <img src="meta.jpg" class="d-block img-fluid" alt="Meta via Coursera – Introduction to Front-End Development">
+                    <div class="cert-title">Meta via Coursera – Introduction to Front-End Development</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="900" data-bs-toggle="modal" data-bs-target="#certModal10">
+                    <img src="https://via.placeholder.com/300x200?text=Version+Control" class="d-block img-fluid" alt="Meta via Coursera – Version Control">
+                    <div class="cert-title">Meta via Coursera – Version Control</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="1000" data-bs-toggle="modal" data-bs-target="#certModal11">
+                    <img src="public speaking.JPG" class="d-block img-fluid" alt="VFSTR – Public Speaking">
+                    <div class="cert-title">VFSTR – Public Speaking</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="1100" data-bs-toggle="modal" data-bs-target="#certModal12">
+                    <img src="geeks for geeeks.png" class="d-block img-fluid" alt="GeeksforGeeks – 3-week Python Course">
+                    <div class="cert-title">GeeksforGeeks – 3-week Python Course</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="1200" data-bs-toggle="modal" data-bs-target="#certModal13">
+                    <img src="udemy 4 week course.jpg" class="d-block img-fluid" alt="Udemy – Extensive Python Fundamentals">
+                    <div class="cert-title">Udemy – Extensive Python Fundamentals</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="1300" data-bs-toggle="modal" data-bs-target="#certModal14">
+                    <img src="python prog and fund udemy.jpg" class="d-block img-fluid" alt="Udemy – Python Development and Programming Fundamentals">
+                    <div class="cert-title">Udemy – Python Development and Programming Fundamentals</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="1400" data-bs-toggle="modal" data-bs-target="#certModal15">
+                    <img src="microsoft.png" class="d-block img-fluid" alt="Microsoft – Design a Dream Destination using Microsoft Copilot">
+                    <div class="cert-title">Microsoft – Design a Dream Destination using Microsoft Copilot</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="1500" data-bs-toggle="modal" data-bs-target="#certModal16">
+                    <img src="library second prize.jpg" class="d-block img-fluid" alt="VFSTR – Book Review Second Prize 2025">
+                    <div class="cert-title">VFSTR – Book Review Second Prize 2025</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="1600" data-bs-toggle="modal" data-bs-target="#certModal17">
+                    <img src="pranic healing.jpg" class="d-block img-fluid" alt="Basic Pranic Healing Course">
+                    <div class="cert-title">Basic Pranic Healing Course</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="1700" data-bs-toggle="modal" data-bs-target="#certModal18">
+                    <img src="vsc.JPG" class="d-block img-fluid" alt="Deputy Secretary – Vignan Sports Contingent 2024-25">
+                    <div class="cert-title">Deputy Secretary – Vignan Sports Contingent 2024-25</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="1800" data-bs-toggle="modal" data-bs-target="#certModal19">
+                    <img src="balamahotsav.JPG" class="d-block img-fluid" alt="Lead Balamahotsav 2025 – Vignan University">
+                    <div class="cert-title">Lead Balamahotsav 2025 – Vignan University</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="1900" data-bs-toggle="modal" data-bs-target="#certModal20">
+                    <img src="nptel pom.png" class="d-block img-fluid" alt="NPTEL – Principles of Management">
+                    <div class="cert-title">NPTEL – Principles of Management</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="2000" data-bs-toggle="modal" data-bs-target="#certModal21">
+                    <img src="cisco python essentials cer.png" class="d-block img-fluid" alt="Cisco – Python Essentials 1">
+                    <div class="cert-title">Cisco – Python Essentials 1</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="2100" data-bs-toggle="modal" data-bs-target="#certModal22">
+                    <img src="tamizan certificate karka kasadara 15 june .jpg" class="d-block img-fluid" alt="Tamizan Skills – Karka Kasadara Episode 16">
+                    <div class="cert-title">Tamizan Skills – Karka Kasadara Episode 16</div>
+                </div>
+                <div class="cert-item" data-aos="fade-up" data-aos-delay="2200" data-bs-toggle="modal" data-bs-target="#certModal23">
+                    <img src="karka kasadara react.jpg" class="d-block img-fluid" alt="Tamizan Skills – Karka Kasadara Episode 17">
+                    <div class="cert-title">Tamizan Skills – Karka Kasadara Episode 17</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificate Modals -->
+    <div class="modal fade" id="certModal1" tabindex="-1" aria-labelledby="certModal1Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal1Label">IBM Certified – Python for Data Science</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="py for ds.jpg" class="img-fluid" alt="IBM Certified – Python for Data Science">
+                    <p class="mt-3">Mastered Python for data science, including advanced data analysis, visualization, and machine learning techniques.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal2" tabindex="-1" aria-labelledby="certModal2Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal2Label">IBM via Coursera – Python for Data Science, AI, and Development</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="coursera ibm.png" class="img-fluid" alt="IBM via Coursera – Python for Data Science, AI, and Development">
+                    <p class="mt-3">Advanced Python skills for AI, data science, and software development applications.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal3" tabindex="-1" aria-labelledby="certModal3Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal3Label">CISCO Certified – HTML Development</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="cisco html.jpg" class="img-fluid" alt="CISCO Certified – HTML Development">
+                    <p class="mt-3">Expertise in semantic HTML and responsive web design for modern web applications.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal4" tabindex="-1" aria-labelledby="certModal4Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal4Label">Infosys Certified – HTML Fundamentals</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="infy html.jpg" class="img-fluid" alt="Infosys Certified – HTML Fundamentals">
+                    <p class="mt-3">Foundational knowledge in HTML structure, elements, and best practices.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal5" tabindex="-1" aria-labelledby="certModal5Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal5Label">Postman Student Expert – API Fundamentals</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="postman.jpg" class="img-fluid" alt="Postman Student Expert – API Fundamentals">
+                    <p class="mt-3">Proficient in API testing and RESTful API workflows using Postman.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal6" tabindex="-1" aria-labelledby="certModal6Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal6Label">Coursera – Introduction to JavaScript</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="js coursera.jpg" class="img-fluid" alt="Coursera – Introduction to JavaScript">
+                    <p class="mt-3">Mastered JavaScript for DOM manipulation, event handling, and dynamic web content.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal7" tabindex="-1" aria-labelledby="certModal7Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal7Label">VFSTR – Full Stack Development using React</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="vignan vac.png" class="img-fluid" alt="VFSTR – Full Stack Development using React">
+                    <p class="mt-3">Developed full-stack applications with React, including state management and API integration.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal8" tabindex="-1" aria-labelledby="certModal8Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal8Label">Google via Coursera – Crash Course on Python</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="google coursera.jpg" class="img-fluid" alt="Google via Coursera – Crash Course on Python">
+                    <p class="mt-3">Comprehensive Python skills for programming, data structures, and algorithms.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal9" tabindex="-1" aria-labelledby="certModal9Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal9Label">Meta via Coursera – Introduction to Front-End Development</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="meta.jpg" class="img-fluid" alt="Meta via Coursera – Introduction to Front-End Development">
+                    <p class="mt-3">Learned frontend development with HTML, CSS, and JavaScript frameworks.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal10" tabindex="-1" aria-labelledby="certModal10Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal10Label">Meta via Coursera – Version Control</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://via.placeholder.com/800x500?text=Version+Control" class="img-fluid" alt="Meta via Coursera – Version Control">
+                    <p class="mt-3">Mastered Git and version control workflows for collaborative development.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal11" tabindex="-1" aria-labelledby="certModal11Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal11Label">VFSTR – Public Speaking</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="public speaking.JPG" class="img-fluid" alt="VFSTR – Public Speaking">
+                    <p class="mt-3">Developed effective public speaking and presentation skills for professional settings.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal12" tabindex="-1" aria-labelledby="certModal12Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal12Label">GeeksforGeeks – 3-week Python Course</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="geeks for geeeks.png" class="img-fluid" alt="GeeksforGeeks – 3-week Python Course">
+                    <p class="mt-3">Intensive Python training for programming proficiency and problem-solving.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal13" tabindex="-1" aria-labelledby="certModal13Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal13Label">Udemy – Extensive Python Fundamentals</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="udemy 4 week course.jpg" class="img-fluid" alt="Udemy – Extensive Python Fundamentals">
+                    <p class="mt-3">4-week course covering Python fundamentals in depth for robust programming skills.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal14" tabindex="-1" aria-labelledby="certModal14Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal14Label">Udemy – Python Development and Programming Fundamentals</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="python prog and fund udemy.jpg" class="img-fluid" alt="Udemy – Python Development and Programming Fundamentals">
+                    <p class="mt-3">Core programming concepts with Python for versatile development.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal15" tabindex="-1" aria-labelledby="certModal15Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal15Label">Microsoft – Design a Dream Destination using Microsoft Copilot</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="microsoft.png" class="img-fluid" alt="Microsoft – Design a Dream Destination using Microsoft Copilot">
+                    <p class="mt-3">Creative design and innovation using Microsoft Copilot tools.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal16" tabindex="-1" aria-labelledby="certModal16Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal16Label">VFSTR – Book Review Second Prize 2025</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="library second prize.jpg" class="img-fluid" alt="VFSTR – Book Review Second Prize 2025">
+                    <p class="mt-3">Achieved second prize in the Book Review Competition organized by Vignan’s Foundation for Science, Technology and Research (VFSTR) in December 2025, demonstrating exceptional literary analysis, critical thinking, and eloquent communication skills.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal17" tabindex="-1" aria-labelledby="certModal17Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal17Label">Basic Pranic Healing Course</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="pranic healing.jpg" class="img-fluid" alt="Basic Pranic Healing Course">
+                    <p class="mt-3">Completed the Basic Pranic Healing Course, successfully applying energy healing techniques to support approximately 30 individuals, enhancing holistic wellness through expertise in chakra balancing and energy manipulation.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal18" tabindex="-1" aria-labelledby="certModal18Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal18Label">Deputy Secretary – Vignan Sports Contingent 2024-25</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="vsc.JPG" class="img-fluid" alt="Deputy Secretary – Vignan Sports Contingent 2024-25">
+                    <p class="mt-3">Served as Deputy Secretary for the Vignan Sports Contingent, a student body at Vignan University, during the 2024-25 academic year, showcasing leadership, event coordination, and teamwork in promoting sports and student engagement.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal19" tabindex="-1" aria-labelledby="certModal19Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal19Label">Lead Balamahotsav 2025 – Vignan University</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="balamahotsav.JPG" class="img-fluid" alt="Lead Balamahotsav 2025 – Vignan University">
+                    <p class="mt-3">Led the organization of Balamahotsav 2025, a prestigious cultural festival at Vignan University, overseeing planning, coordination, and execution, demonstrating exceptional leadership, time management, and organizational skills.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal20" tabindex="-1" aria-labelledby="certModal20Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal20Label">NPTEL – Principles of Management</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="nptel pom.png" class="img-fluid" alt="NPTEL – Principles of Management">
+                    <p class="mt-3">Completed the NPTEL Principles of Management course, achieving a score of 53/100, mastering key management concepts including planning, organizing, leading, and controlling in organizational contexts.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal21" tabindex="-1" aria-labelledby="certModal21Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal21Label">Cisco – Python Essentials 1</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="cisco py bad cer.png" class="img-fluid" alt="Cisco – Python Essentials 1">
+                    <p class="mt-3">Completed Cisco’s Python Essentials 1 course, gaining foundational skills in Python programming, including variables, data structures, control flow, and basic scripting for practical applications.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal22" tabindex="-1" aria-labelledby="certModal22Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal22Label">Tamizan Skills – Karka Kasadara Episode 16</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="tamizan certificate karka kasadara 15 june .jpg" class="img-fluid" alt="Tamizan Skills – Karka Kasadara Episode 16">
+                    <p class="mt-3">Hosted Episode 16 of Tamizan Skills’ Karka Kasadara Student Empowerment Program, focusing on “From Code to Click – Understanding the Frontend Role in Real Time,” demonstrating expertise in frontend development and effective communication skills.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="certModal23" tabindex="-1" aria-labelledby="certModal23Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="certModal23Label">Tamizan Skills – Karka Kasadara Episode 17</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="karka kasadara react.jpg" class="img-fluid" alt="Tamizan Skills – Karka Kasadara Episode 17">
+                    <p class="mt-3">Hosted Episode 17 of Tamizan Skills’ Karka Kasadara Student Empowerment Program, focusing on “React Unplugged – Learn by Doing, Not Just Watching,” showcasing hands-on expertise in React development and effective presentation skills.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Sasank Kolluru. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Subtle backdrop effects
+        const backdrop = document.getElementById('backdrop');
+        // Subtle glows
+        for (let i = 0; i < 50; i++) {
+            const glow = document.createElement('div');
+            glow.className = 'subtle-glow';
+            glow.style.width = `${Math.random() * 5 + 5}px`;
+            glow.style.height = glow.style.width;
+            glow.style.left = `${Math.random() * 100}vw`;
+            glow.style.top = `${Math.random() * 100}vh`;
+            glow.style.animationDelay = `${Math.random() * 5}s`;
+            backdrop.appendChild(glow);
+        }
+        // Floating emojis
+        const emojis = ['📜', '🎓', '💻', '📊', '⚙️', '🔍'];
+        for (let i = 0; i < 15; i++) {
+            const emoji = document.createElement('span');
+            emoji.className = 'emoji-float';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = `${Math.random() * 100}vw`;
+            emoji.style.animationDelay = `${Math.random() * 8}s`;
+            emoji.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            backdrop.appendChild(emoji);
+        }
+    </script>
+</body>
+</html>

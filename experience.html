@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience Timeline</title>
+    <!-- AOS for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #0a0a23, #1b263b);
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+        }
+        .timeline-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #00f7ff;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        .timeline {
+            position: relative;
+            margin: 0 auto;
+            padding: 0;
+            width: 100%;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 100%;
+            background-color: #0c084c;
+            z-index: 1;
+        }
+        .timeline-entry {
+            position: relative;
+            width: calc(50% - 40px);
+            padding: 30px;
+            background: linear-gradient(to right, #1b263b, #0a0a23);
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.3);
+            color: #e0e0e0;
+            margin-bottom: 50px;
+            z-index: 2;
+        }
+        .timeline-entry.left {
+            left: 0;
+            margin-right: auto;
+            border-top-right-radius: 0;
+        }
+        .timeline-entry.right {
+            left: calc(50% + 40px);
+            margin-left: 0;
+            border-top-left-radius: 0;
+        }
+        .timeline-entry::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 14px;
+            height: 14px;
+            background-color: #4b00ff;
+            border: 4px solid #0c084c;
+            border-radius: 50%;
+            z-index: 3;
+        }
+        .timeline-entry.left::before {
+            right: -39px;
+        }
+        .timeline-entry.right::before {
+            left: -79px;
+        }
+        .timeline-entry::after {
+            content: '';
+            position: absolute;
+            top: 34px;
+            width: 40px;
+            height: 2px;
+            background-color: #0c084c;
+            z-index: 2;
+        }
+        .timeline-entry.left::after {
+            right: -40px;
+        }
+        .timeline-entry.right::after {
+            left: -40px;
+        }
+        .experience-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: #00f7ff;
+        }
+        .experience-role {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+        .experience-date {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #00b7eb;
+        }
+        .experience-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+        .hidden {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-entry,
+            .timeline-entry.left,
+            .timeline-entry.right {
+                width: calc(100% - 60px);
+                left: 0 !important;
+                margin: 20px 0;
+                padding-left: 50px;
+                border-radius: 12px !important;
+            }
+            .timeline-entry::before {
+                left: 10px !important;
+            }
+            .timeline-entry::after {
+                left: 14px !important;
+                width: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section id="experience" class="section py-20">
+        <div class="container mx-auto timeline-container">
+            <h2 class="section-title">🧳 Experience</h2>
+            <div id="timeline" class="timeline">
+                <div class="timeline-entry left" data-aos="fade-right">
+                    <div class="experience-role">Full Stack Developer Intern</div>
+                    <div class="experience-title">Next Afield Technologies</div>
+                    <div class="experience-date">June 2024 – Present</div>
+                    <div class="experience-desc">
+                        • Developed scalable web applications with robust front-end and back-end integration using modern frameworks.<br>
+                        • Collaborated on RESTful API implementation and performance optimization.
+                    </div>
+                </div>
+                <div class="timeline-entry right" data-aos="fade-left">
+                    <div class="experience-role">Web Developer Intern</div>
+                    <div class="experience-title">ApexPlanet</div>
+                    <div class="experience-date">Jan 2024 – May 2024</div>
+                    <div class="experience-desc">
+                        • Developed scalable web applications with robust front-end and back-end integration using modern frameworks.<br>
+                        • Implemented and optimized performance using frontend technologies.
+                    </div>
+                </div>
+                <div class="timeline-entry left hidden" data-aos="fade-right">
+                    <div class="experience-role">Web Development Intern</div>
+                    <div class="experience-title">Tamizan Skills</div>
+                    <div class="experience-date">Aug 2023 – Dec 2023</div>
+                    <div class="experience-desc">
+                        • Designed responsive, user-friendly front-end interfaces with HTML, CSS, and JavaScript.<br>
+                        • Contributed to Agile project planning and execution.
+                    </div>
+                </div>
+                <div class="timeline-entry right hidden" data-aos="fade-left">
+                    <div class="experience-role">Web Development Intern</div>
+                    <div class="experience-title">VaultOfCodes</div>
+                    <div class="experience-date">Mar 2023 – Jul 2023</div>
+                    <div class="experience-desc">
+                        • Built interactive web applications using JavaScript frameworks to enhance user experience.<br>
+                        • Refined UI/UX based on client feedback and usability testing.
+                    </div>
+                </div>
+                <div class="timeline-entry left hidden" data-aos="fade-right">
+                    <div class="experience-role">Web Development Intern</div>
+                    <div class="experience-title">InternPro</div>
+                    <div class="experience-date">Oct 2022 – Feb 2023</div>
+                    <div class="experience-desc">
+                        • Integrated front-end interfaces with back-end systems for seamless functionality.<br>
+                        • Conducted code reviews to maintain high coding standards.
+                    </div>
+                </div>
+                <div class="timeline-entry right hidden" data-aos="fade-left">
+                    <div class="experience-role">Deputy Secretary, Student Body</div>
+                    <div class="experience-title">Vignan University</div>
+                    <div class="experience-date">Aug 2021 – May 2022</div>
+                    <div class="experience-desc">
+                        • Coordinated student events and initiatives, fostering a vibrant campus community.<br>
+                        • Facilitated communication between students and administration.
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <button id="view-all-btn" class="px-6 py-2 bg-gradient-to-r from-[#00f7ff] to-[#4b00ff] text-white rounded-full shadow-[0_5px_10px_rgba(0,0,0,0.2)] hover:bg-gradient-to-r hover:from-[#4b00ff] hover:to-[#00f7ff] transition-all duration-300">View All ↓</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // View All button functionality
+        document.getElementById('view-all-btn').addEventListener('click', function() {
+            const hiddenEntries = document.querySelectorAll('.timeline-entry.hidden');
+            const isHidden = hiddenEntries.length > 0 && hiddenEntries[0].classList.contains('hidden');
+            hiddenEntries.forEach(entry => {
+                entry.classList.toggle('hidden', !isHidden);
+            });
+            this.textContent = isHidden ? 'Show Less ↑' : 'View All ↓';
+        });
+    </script>
+</body>
+</html>

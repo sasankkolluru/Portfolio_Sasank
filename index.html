@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sasank Kolluru - Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000000; /* Solid black background */
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .twinkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .twinkle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(0, 247, 255, 0.7) 10%, transparent 70%);
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.2); }
+            50% { opacity: 0.8; transform: scale(1); }
+        }
+        .navbar {
+            background: rgba(10, 10, 35, 0.95);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: #00f7ff !important;
+            text-shadow: 0 0 15px rgba(0, 247, 255, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff; }
+            to { text-shadow: 0 0 20px #00f7ff, 0 0 30px #00b7eb; }
+        }
+        .nav-link {
+            font-family: 'Orbitron', sans-serif;
+            color: #00f7ff !important;
+            margin: 0 15px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            color: #00b7eb !important;
+            transform: scale(1.1);
+            text-shadow: 0 0 12px #00f7ff;
+        }
+        .hero-section {
+            background: url('https://via.placeholder.com/1920x600?text=Hero+Background') center/cover no-repeat;
+            padding: 150px 0;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 247, 255, 0.6);
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 10s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 40px rgba(0, 247, 255, 0.6); }
+            50% { box-shadow: 0 0 60px rgba(0, 247, 255, 0.8); }
+            100% { box-shadow: 0 0 40px rgba(0, 247, 255, 0.6); }
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 247, 255, 0.4), rgba(27, 38, 59, 0.8));
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-section h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0, 247, 255, 0.9);
+        }
+        .typed-text {
+            color: #00f7ff;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        .section {
+            padding: 100px 0;
+        }
+        .card {
+            background: #1b263b;
+            border: none;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 247, 255, 0.3);
+            padding: 20px; /* Increased padding for larger images */
+        }
+        .card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 247, 255, 0.5);
+        }
+        .btn-custom {
+            background: linear-gradient(45deg, #00f7ff, #1b263b);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 25px;
+            transition: all 0.3s;
+        }
+        .btn-custom:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.7);
+            background: linear-gradient(45deg, #1b263b, #00f7ff);
+        }
+        .social-icons a {
+            color: #00f7ff;
+            font-size: 2.5rem;
+            margin: 0 20px;
+            transition: all 0.3s;
+        }
+        .social-icons a:hover {
+            color: #00b7eb;
+            transform: scale(1.3) rotate(5deg);
+        }
+        footer {
+            background: #0a0a23;
+            color: #00f7ff;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 -5px 15px rgba(0, 247, 255, 0.3);
+        }
+        .form-control {
+            background: #1b263b;
+            border: 2px solid #00f7ff;
+            color: #e0e0e0;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: #00b7eb;
+            box-shadow: 0 0 12px rgba(0, 247, 255, 0.5);
+        }
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #00f7ff;
+            text-shadow: 0 0 15px rgba(0, 247, 255, 0.6);
+            position: relative;
+            animation: slideIn 1s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .progress-bar {
+            background: linear-gradient(45deg, #00f7ff, #00b7eb);
+            animation: progressGrow 2s ease-out;
+        }
+        @keyframes progressGrow {
+            from { width: 0; }
+            to { width: inherit; }
+        }
+        .education-card img {
+            max-width: 100%; /* Responsive scaling */
+            height: auto; /* Maintain aspect ratio */
+            object-fit: contain; /* Show full image without cropping */
+            border-radius: 10px;
+            border: 2px solid #00f7ff;
+            transition: transform 0.5s;
+        }
+        .education-card:hover img {
+            transform: scale(1.1);
+        }
+        .education-card .card-title,
+        .education-card .card-text {
+            color: #ffffff !important; /* White text for Education section content */
+        }
+        #skills .card-title {
+            color: #ffffff !important; /* White text for Skills section titles */
+        }
+        /* Media query for large screens to enforce 1920x1097px */
+        @media (min-width: 1920px) {
+            .education-card img {
+                width: 1920px;
+                height: 1097px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Twinkles Background -->
+    <div class="twinkles" id="twinkles"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Sasank Kolluru</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#certificates">Certificates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="badges.html">Badges</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section" data-aos="fade-up">
+        <div class="container hero-content">
+            <h1>Hey, I'm Sasank Kolluru!</h1>
+            <p><span class="typed-text"></span></p>
+            <a href="#contact" class="btn btn-custom btn-lg mt-3">Let's Connect</a>
+            <a href="resume_up.pdf" class="btn btn-custom btn-lg mt-3 ms-2" id="download-resume">Download Resume</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">About Me</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6" data-aos="fade-right">
+                    <p>I am Sasank, a passionate Full Stack Web Developer with a strong foundation in both front-end and back-end technologies. I enjoy solving problems through code and love bringing ideas to life in the browser.</p>
+                    <p><strong>Interests:</strong> Swimming, Dancing, Reading</p>
+                </div>
+                <div class="col-md-6 text-center" data-aos="fade-left">
+                    <img src="my photo.jpg" alt="Sasank Kolluru" class="img-fluid rounded-circle" style="max-width: 250px; border: 3px solid #00f7ff;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section bg-dark" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Skills</h2>
+            <div class="row">
+                <div class="col-md-3" data-aos="zoom-in">
+                    <div class="card text-center" data-tilt data-tilt-max="15">
+                        <div class="card-body">
+                            <i class="fa-brands fa-html5 fa-3x mb-3" style="color: #00f7ff;"></i>
+                            <h5 class="card-title">HTML</h5>
+                            <div class="progress mt-3">
+                                <div class="progress-bar" style="width: 90%;">90%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card text-center" data-tilt data-tilt-max="15">
+                        <div class="card-body">
+                            <i class="fa-brands fa-css3-alt fa-3x mb-3" style="color: #00f7ff;"></i>
+                            <h5 class="card-title">CSS</h5>
+                            <div class="progress mt-3">
+                                <div class="progress-bar" style="width: 85%;">85%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card text-center" data-tilt data-tilt-max="15">
+                        <div class="card-body">
+                            <i class="fa-brands fa-js fa-3x mb-3" style="color: #00f7ff;"></i>
+                            <h5 class="card-title">JavaScript</h5>
+                            <div class="progress mt-3">
+                                <div class="progress-bar" style="width: 80%;">80%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card text-center" data-tilt data-tilt-max="15">
+                        <div class="card-body">
+                            <i class="fa-brands fa-python fa-3x mb-3" style="color: #00f7ff;"></i>
+                            <h5 class="card-title">Python</h5>
+                            <div class="progress mt-3">
+                                <div class="progress-bar" style="width: 75%;">75%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="card text-center" data-tilt data-tilt-max="15">
+                        <div class="card-body">
+                            <i class="fa-brands fa-node-js fa-3x mb-3" style="color: #00f7ff;"></i>
+                            <h5 class="card-title">Node.js</h5>
+                            <div class="progress mt-3">
+                                <div class="progress-bar" style="width: 70%;">70%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="card text-center" data-tilt data-tilt-max="15">
+                        <div class="card-body">
+                            <i class="fa-solid fa-database fa-3x mb-3" style="color: #00f7ff;"></i>
+                            <h5 class="card-title">MongoDB</h5>
+                            <div class="progress mt-3">
+                                <div class="progress-bar" style="width: 65%;">65%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="card text-center" data-tilt data-tilt-max="15">
+                        <div class="card-body">
+                            <i class="fa-brands fa-java fa-3x mb-3" style="color: #00f7ff;"></i>
+                            <h5 class="card-title">Java</h5>
+                            <div class="progress mt-3">
+                                <div class="progress-bar" style="width: 70%;">70%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="700">
+                    <div class="card text-center" data-tilt data-tilt-max="15">
+                        <div class="card-body">
+                            <i class="fa-solid fa-server fa-3x mb-3" style="color: #00f7ff;"></i>
+                            <h5 class="card-title">Django</h5>
+                            <div class="progress mt-3">
+                                <div class="progress-bar" style="width: 60%;">60%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section (Placeholder) -->
+    <section id="experience" class="section" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Experience</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <p>View my professional experience and internships.</p>
+                    <a href="experience.html" class="btn btn-custom btn-lg mt-3">Explore Experience</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section (Placeholder) -->
+    <section id="projects" class="section bg-dark" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Projects</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <p>Check out my portfolio of web development projects.</p>
+                    <a href="projects.html" class="btn btn-custom btn-lg mt-3">View Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Education</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 mb-4" data-aos="slide-up">
+                    <div class="card education-card" data-tilt data-tilt-max="15">
+                        <img src="vignan.jpeg" alt="Vignan University" class="img-fluid">
+                        <div class="card-body">
+                            <h5 class="card-title">Vignan University</h5>
+                            <p class="card-text">Year of Passing: 2027<br>Percentage: 87%</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 mb-4" data-aos="slide-up" data-aos-delay="100">
+                    <div class="card education-card" data-tilt data-tilt-max="15">
+                        <img src="college.jpeg" alt="Sri Prakash School" class="img-fluid">
+                        <div class="card-body">
+                            <h5 class="card-title">Sri Prakash (BSEAP)</h5>
+                            <p class="card-text">Year of Passing: 2024<br>Percentage: 95%</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 mb-4" data-aos="slide-up" data-aos-delay="200">
+                    <div class="card education-card" data-tilt data-tilt-max="15">
+                        <img src="school.jpg" alt="Siddartha School" class="img-fluid">
+                        <div class="card-body">
+                            <h5 class="card-title">Siddartha School (SSC)</h5>
+                            <p class="card-text">Year of Passing: 2020<br>Percentage: 100%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section (Placeholder) -->
+    <section id="certificates" class="section" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Certificates</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <p>Explore my certifications in various technologies.</p>
+                    <a href="certificate.html" class="btn btn-custom btn-lg mt-3">View Certificates</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-dark" data-aos="fade-up">
+        <div class="container">
+            <h2 class="text-center mb-5 section-title">Contact Me</h2>
+            <div class="row">
+                <div class="col-md-6 offset-md-3">
+                    <p class="text-center"><strong>Email:</strong> sasankkolluuru@gmail.com</p>
+                    <form name="contact" method="POST" data-netlify="true">
+                        <input type="hidden" name="form-name" value="contact">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-custom w-100">Send Message</button>
+                    </form>
+                    <div class="social-icons text-center mt-4">
+                        <a href="https://github.com/sasankkolluru" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/sasankkolluuru" target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://twitter.com/sasankkolluuru" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Sasank Kolluru.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Typed.js for Typing Animation -->
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <!-- Vanilla Tilt.js for 3D Card Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1200,
+            once: true
+        });
+
+        // Typed.js for Hero Section
+        const typed = new Typed('.typed-text', {
+            strings: ['Full Stack Web Developer', 'Problem Solver', 'Creative Coder'],
+            typeSpeed: 60,
+            backSpeed: 40,
+            loop: true
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Twinkles effect
+        const twinklesContainer = document.getElementById('twinkles');
+        for (let i = 0; i < 30; i++) {
+            const twinkle = document.createElement('div');
+            twinkle.className = 'twinkle';
+            twinkle.style.width = `${Math.random() * 4 + 4}px`;
+            twinkle.style.height = twinkle.style.width;
+            twinkle.style.left = `${Math.random() * 100}vw`;
+            twinkle.style.top = `${Math.random() * 100}vh`;
+            twinkle.style.animationDelay = `${Math.random() * 4}s`;
+            twinklesContainer.appendChild(twinkle);
+        }
+
+        // Resume download
+        document.getElementById('download-resume').addEventListener('click', function() {
+            const link = document.createElement('a');
+            link.href = 'resume.pdf';
+            link.download = 'resume.pdf';
+            link.click();
+        });
+    </script>
+</body>
+</html>
